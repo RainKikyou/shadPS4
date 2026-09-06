@@ -1090,6 +1090,16 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             }
             case PM4ItOpcode::IndirectBuffer: {
                 const auto* indirect_buffer = reinterpret_cast<const PM4CmdIndirectBuffer*>(header);
+                {
+                    static auto ib_hb_last = std::chrono::steady_clock::now();
+                    const auto ib_hb_now = std::chrono::steady_clock::now();
+                    if (ib_hb_now - ib_hb_last > std::chrono::seconds(1)) {
+                        ib_hb_last = ib_hb_now;
+                        LOG_ERROR(Render, "[IB] IndirectBuffer addr={:#x} ib_size={} dwords",
+                                  reinterpret_cast<uintptr_t>(indirect_buffer->Address<const u32>()),
+                                  u32(indirect_buffer->ib_size));
+                    }
+                }
                 auto task = ProcessGraphics(
                     {indirect_buffer->Address<const u32>(), indirect_buffer->ib_size}, {});
                 RESUME_GFX(task);
