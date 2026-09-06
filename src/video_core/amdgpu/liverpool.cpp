@@ -1095,9 +1095,10 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     const auto ib_hb_now = std::chrono::steady_clock::now();
                     if (ib_hb_now - ib_hb_last > std::chrono::seconds(1)) {
                         ib_hb_last = ib_hb_now;
-                        LOG_ERROR(Render, "[IB] IndirectBuffer addr={:#x} ib_size={} dwords",
-                                  reinterpret_cast<uintptr_t>(indirect_buffer->Address<const u32>()),
-                                  u32(indirect_buffer->ib_size));
+                        LOG_ERROR(
+                            Render, "[IB] IndirectBuffer addr={:#x} ib_size={} dwords",
+                            reinterpret_cast<uintptr_t>(indirect_buffer->Address<const u32>()),
+                            u32(indirect_buffer->ib_size));
                     }
                 }
                 auto task = ProcessGraphics(
